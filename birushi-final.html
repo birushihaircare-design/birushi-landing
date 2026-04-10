@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#ffffff">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light only"/>
+<meta name="supported-color-schemes" content="light"/>
+<meta name="description" content="Birushi — The hygienic hairbrush designed for a cleaner routine."/>
+<title>Birushi — A Cleaner Hair Ritual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ================================================================
+   BIRUSHI — Complete Landing Page Stylesheet
+   ----------------------------------------------------------------
+   TABLE OF CONTENTS
+   1.  Design tokens (colors, fonts, spacing, radius)
+   2.  Reset & base
+   3.  Layout utilities
+   4.  Typography scale
+   5.  Button system
+   6.  Media blocks (image/video containers)
+   7.  Header & mobile nav
+   8.  Hero — MAIN SECTION (desktop split + mobile stack)
+   9.  Benefit strip / marquee
+   10. How it works
+   11. Product demo
+   12. Compare (before/after problem)
+   13. Results (before/after visual)
+   14. UGC / Social proof
+   15. Offer / Buy
+   16. FAQ accordion
+   17. Final CTA
+   18. Footer
+   19. Responsive breakpoints
+   ================================================================ */
+
+
+/* ================================================================
+   1. DESIGN TOKENS
+   ----------------------------------------------------------------
+   Edit here to restyle the entire page.
+   ================================================================ */
+:root {
+  /* Colors */
+  --bg:          #ffffff;      /* Pure white — main background */
+  --bg-alt:      #f6f5f3;      /* Very light grey — alternate sections */
+  --bg-dark:     #111009;      /* Near-black — dark CTA section */
+  --text:        #171512;      /* Primary dark text */
+  --muted:       #8a837a;      /* Secondary / captions / labels */
+  --border:      #e8e4de;      /* Subtle dividers and card borders */
+
+  /* Typography */
+  --font-d:      'Cormorant', Georgia, serif;   /* Display: headlines */
+  --font-b:      'DM Sans', system-ui, sans-serif; /* Body: all UI text */
+
+  /* Radius system — capsule-style */
+  --r-sm:        10px;    /* Small cards, badges, inputs */
+  --r-md:        16px;    /* Main cards */
+  --r-lg:        22px;    /* Large media blocks, offer cards */
+  --r-xl:        32px;    /* Hero image, featured card */
+  --r-pill:      999px;   /* Buttons, badges */
+
+  /* Transitions */
+  --t:           .2s ease;
+  --t-slow:      .38s ease;
+
+  /* Layout */
+  --max:         1200px;
+  --pad:         clamp(1.25rem, 5vw, 3rem);
+  --hh:          68px;    /* Header height */
+}
+
+
+/* ================================================================
+   2. RESET & BASE
+   ================================================================ */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hh) + 1rem);
+  background-color: #ffffff !important;
+  color-scheme: light;
+}
+body {
+  background-color: #ffffff !important;
+  color: #171512;
+  font-family: var(--font-b);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* Force white on every section — prevents any dark mode bleed */
+section, header, footer, div {
+  color-scheme: light;
+}
+.sec        { background-color: #ffffff; }
+.sec--alt   { background-color: #f6f5f3; }
+.sec--dark  { background-color: #111009 !important; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { background: none; border: none; cursor: pointer; font-family: inherit; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+
+/* ================================================================
+   3. LAYOUT UTILITIES
+   ================================================================ */
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* Section spacing */
+.sec        { padding: 6rem 0; }
+
+/* Section header block */
+.sec-head   { margin-bottom: 3.5rem; }
+
+
+/* ================================================================
+   4. TYPOGRAPHY SCALE
+   ================================================================ */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .75rem;
+  display: block;
+}
+.sec--dark .eyebrow { color: rgba(249,247,244,.4); }
+
+.sec-title {
+  font-family: var(--font-d);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: .75rem;
+}
+
+.sec-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+
+/* ================================================================
+   5. BUTTON SYSTEM
+   ----------------------------------------------------------------
+   .btn         — base (always combine with a modifier)
+   .btn-dark    — filled dark (primary CTA)
+   .btn-ghost   — outlined neutral (secondary CTA)
+   .btn-outline — outlined dark
+   .btn-inv     — inverted (for dark backgrounds)
+   .btn-lg      — larger size
+   .btn-full    — full width
+   ================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  font-family: var(--font-b);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .9em 2em;
+  border-radius: var(--r-pill);   /* ← capsule buttons */
+  transition: all var(--t);
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.btn-dark    { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn-dark:hover { background: #2e2b28; border-color: #2e2b28; }
+.btn-ghost   { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--text); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--text); }
+.btn-outline:hover { background: var(--text); color: var(--bg); }
+.btn-inv     { background: var(--bg); color: var(--text); border-color: var(--bg); }
+.btn-inv:hover { background: var(--bg-alt); border-color: var(--bg-alt); }
+.btn-lg      { font-size: 13px; padding: 1em 2.6em; }
+.btn-full    { width: 100%; justify-content: center; }
+
+
+/* ================================================================
+   6. MEDIA BLOCKS
+   ----------------------------------------------------------------
+   Aspect-ratio containers for images and videos.
+   They look beautiful even BEFORE you drop in your assets —
+   a warm neutral fill appears automatically.
+
+   HOW TO USE:
+   <div class="media r45">
+     <img src="YOUR-IMAGE.jpg" alt="…" loading="lazy"/>
+   </div>
+
+   Ratio classes:
+   .r45    → 4:5 portrait  (product shots, editorial)
+   .r916   → 9:16 vertical (UGC videos)
+   .r43    → 4:3 landscape (supporting images)
+   .r11    → 1:1 square
+   ================================================================ */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-alt);
+  width: 100%;
+}
+/* Elegant warm gradient placeholder — hidden once image loads */
+.media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ede9e3 0%, #d8d2c8 100%);
+  z-index: 0;
+}
+.media img,
+.media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+/* Aspect ratios */
+.r45  { aspect-ratio: 4 / 5; }
+.r916 { aspect-ratio: 9 / 16; }
+.r43  { aspect-ratio: 4 / 3; }
+.r11  { aspect-ratio: 1 / 1; }
+
+/* Radius presets on media blocks */
+.media.round-md { border-radius: var(--r-md); }
+.media.round-lg { border-radius: var(--r-lg); }
+.media.round-xl { border-radius: var(--r-xl); }
+
+
+/* ================================================================
+   7. HEADER & MOBILE NAV
+   ================================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--hh);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  transition: box-shadow var(--t);
+}
+.header.scrolled { box-shadow: 0 2px 32px rgba(0,0,0,.07); }
+
+.hd-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Wordmark */
+.logo {
+  font-family: var(--font-d);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+/* Desktop nav */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.nav a {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--t);
+}
+.nav a:hover { color: var(--text); }
+
+/* Right controls (lang + cta + hamburger) */
+.hd-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* Language switcher */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.lb {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 3px 5px;
+  transition: color var(--t);
+  line-height: 1;
+}
+.lb:hover, .lb.on { color: var(--text); }
+.lb.on { border-bottom: 1.5px solid var(--text); }
+.ld { color: var(--border); font-size: 11px; }
+
+/* Hamburger */
+.hbg {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.hbg span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform var(--t), opacity var(--t);
+}
+.hbg.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hbg.open span:nth-child(2) { opacity: 0; }
+.hbg.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mob-nav {
+  display: none;
+  position: fixed;
+  top: var(--hh);
+  left: 0; right: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  gap: .2rem;
+  padding: 1rem var(--pad) 1.5rem;
+  z-index: 99;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity var(--t), transform var(--t);
+}
+.mob-nav.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.mob-nav a {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: color var(--t);
+}
+.mob-nav a:hover { color: var(--text); }
+.mob-nav .btn { margin-top: 1rem; }
+
+
+/* ================================================================
+   8. HERO
+   ----------------------------------------------------------------
+   Desktop: 55/45 split — copy left, tall image right
+   Mobile: full-width image top, copy below with sticky CTA bar
+
+   TO INTEGRATE YOUR IMAGES:
+   → Hero main image:    <img src="YOUR-HERO-IMAGE.jpg" …>
+   → Hero detail card:   <img src="YOUR-DETAIL-IMAGE.jpg" …>
+   ================================================================ */
+
+/* ── Desktop hero layout ── */
+.hero {
+  padding: 4.5rem 0 5rem;
+  min-height: calc(100svh - var(--hh));
+  display: flex;
+  align-items: center;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Copy side */
+.hero-copy {}
+.hero-copy .eyebrow { margin-bottom: 1.1rem; }
+
+.hero-hl {
+  font-family: var(--font-d);
+  font-size: clamp(3rem, 6.5vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  margin-bottom: 1.4rem;
+  color: var(--text);
+}
+.hero-hl em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero-body {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 430px;
+  line-height: 1.75;
+  margin-bottom: 2.25rem;
+}
+
+/* Media side */
+.hero-media {
+  position: relative;
+}
+
+/* ─── MAIN HERO IMAGE ───────────────────────────────────────────
+   Replace the src below with your hero image.
+   Recommended: vertical/portrait photo of the brush, clean bg.
+   Aspect ratio: 4:5 (e.g. 800×1000px minimum)
+   ──────────────────────────────────────────────────────────────*/
+.hero-main-img {
+  border-radius: var(--r-xl);   /* ← capsule rounded hero */
+  overflow: hidden;
+}
+
+/* ─── FLOATING ZOOM CARD — WALL HOLDER DETAIL ──────────────────
+   Callout that acts like a product magnifier on the hero image.
+   Replace src inside .hero-float-img with wall holder close-up.
+   ──────────────────────────────────────────────────────────────*/
+.hero-float {
+  position: absolute;
+  bottom: -1.25rem;
+  left: -1.75rem;
+  width: 168px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.11);
+}
+
+/* Top label bar with zoom icon */
+.hero-float-zoom {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .8rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero-float-zoom svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.hero-float-zoom span {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Image fills the card below the label */
+.hero-float-img {
+  border-radius: 0;
+}
+
+/* ── Mobile sticky CTA bar (appears only on mobile) ── */
+.hero-sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: .85rem var(--pad);
+  z-index: 90;
+  gap: .75rem;
+}
+
+
+/* ================================================================
+   9. BENEFIT STRIP / MARQUEE
+   ================================================================ */
+.strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  overflow: hidden;
+  padding: .85rem 0;
+}
+.strip-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.75rem;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+.strip:hover .strip-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.strip-item {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.strip-dot { color: var(--border); flex-shrink: 0; }
+
+
+/* ================================================================
+   10. HOW IT WORKS
+   ================================================================ */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.how-card { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ─── HOW-IT-WORKS IMAGES ───────────────────────────────────────
+   Three step images. Replace src in HTML.
+   Ratio: 4:5. Recommended: product in action close-ups.
+   ──────────────────────────────────────────────────────────────*/
+.how-card .media { border-radius: var(--r-lg); }
+
+.how-num {
+  font-family: var(--font-d);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--border);
+  display: block;
+  margin-bottom: .2rem;
+}
+.how-ttl {
+  font-family: var(--font-d);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: .4rem;
+}
+.how-body { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+
+/* ================================================================
+   11. PRODUCT DEMO
+   ================================================================ */
+.demo-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ─── DEMO VIDEO ────────────────────────────────────────────────
+   Main vertical demo video. Replace src in HTML.
+   Ratio: 9:16. Show the back button mechanism + wall holder.
+   ──────────────────────────────────────────────────────────────*/
+.demo-vid .media { border-radius: var(--r-xl); max-width: 290px; margin: 0 auto; }
+
+.demo-copy { display: flex; flex-direction: column; gap: 1.25rem; }
+.demo-body { font-size: 1.05rem; color: var(--muted); line-height: 1.75; }
+
+.demo-feats { display: flex; flex-direction: column; gap: .5rem; }
+.demo-feats li {
+  font-size: .9rem;
+  color: var(--text);
+  padding-left: 1.25em;
+  position: relative;
+}
+.demo-feats li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* ─── DEMO SUPPORTING IMAGES ────────────────────────────────────
+   Two small supporting shots below copy.
+   Replace src in HTML.
+   ──────────────────────────────────────────────────────────────*/
+.demo-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-top: .5rem;
+}
+.demo-imgs .media { border-radius: var(--r-md); }
+
+
+/* ================================================================
+   12. COMPARE
+   ================================================================ */
+.cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.cmp-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg);
+}
+.cmp-card.after {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+/* ─── COMPARE IMAGES ────────────────────────────────────────────
+   Before: dirty brush / After: Birushi clean.
+   Replace src in HTML.
+   ──────────────────────────────────────────────────────────────*/
+.cmp-card .media { border-radius: 0; } /* card clips it cleanly */
+
+.cmp-lbl {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 1.25rem 1.5rem;
+}
+.cmp-card.after .cmp-lbl { color: rgba(249,247,244,.45); }
+
+.cmp-list {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+.cmp-list li {
+  font-size: .88rem;
+  padding-left: 1.5em;
+  position: relative;
+  line-height: 1.5;
+}
+.cmp-neg li { color: var(--muted); }
+.cmp-neg li::before { content: '×'; position: absolute; left: 0; color: #c5bfb7; }
+.cmp-pos li { color: rgba(249,247,244,.85); }
+.cmp-pos li::before { content: '✓'; position: absolute; left: 0; color: rgba(249,247,244,.4); }
+
+
+/* ================================================================
+   13. RESULTS (BEFORE / AFTER VISUAL)
+   ================================================================ */
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.res-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+
+/* ─── RESULTS IMAGES ────────────────────────────────────────────
+   Before / After shots of brush cleanliness or hair results.
+   Replace src in HTML.
+   ──────────────────────────────────────────────────────────────*/
+.res-img { position: relative; }
+.res-img .media { border-radius: var(--r-lg); }
+
+.res-tag {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: rgba(249,247,244,.92);
+  color: var(--text);
+  padding: .3em .9em;
+  border-radius: var(--r-pill);
+  backdrop-filter: blur(6px);
+}
+.res-tag.after {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.res-quote { padding: 1rem 0; }
+
+blockquote {
+  font-family: var(--font-d);
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+cite {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+
+/* ================================================================
+   14. UGC — HORIZONTAL SCROLL (style Lao Care)
+   Petites cartes 9:16 arrondies, scroll natif, snap par carte
+   ================================================================ */
+
+/* Section wrapper — no overflow hidden so rail can bleed */
+.ugc-sec { overflow: hidden; }
+
+/* The scrollable rail — starts at left edge of screen */
+.ugc-rail {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--pad);
+  padding: 4px var(--pad) 20px;
+  /* No margin tricks — padding handles the start offset */
+  scrollbar-width: none;
+  cursor: grab;
+}
+.ugc-rail:active { cursor: grabbing; }
+.ugc-rail::-webkit-scrollbar { display: none; }
+
+/* ── CARD ─────────────────────────────────────────────────────── */
+.ugc-card {
+  /* Fixed width — never flex, never wrap */
+  flex: 0 0 150px;
+  width: 150px;
+  scroll-snap-align: start;
+
+  /* Capsule shape — Lao Care style */
+  border-radius: 18px;
+  overflow: hidden;
+
+  background: #ede9e3;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  transition: transform .18s ease;
+}
+.ugc-card:hover { transform: scale(1.02); }
+
+/* ── VIDEO WRAP — strict 9:16 ─────────────────────────────────── */
+.ugc-video-wrap {
+  position: relative;
+  width: 100%;
+  /* 9:16 = padding-top trick — works everywhere */
+  padding-top: calc(16 / 9 * 100%);
+  overflow: hidden;
+  background: #d8d2c8;
+  flex-shrink: 0;
+}
+.ugc-video-wrap video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ── PLAY BUTTON ───────────────────────────────────────────────── */
+.play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  transition: background .15s ease, transform .15s ease;
+}
+.play-btn:hover { background: #fff; transform: translate(-50%,-50%) scale(1.08); }
+.play-btn svg {
+  width: 18px;
+  height: 18px;
+  color: #171512;
+  margin-left: 2px; /* optical center for play triangle */
+}
+
+/* ── META BAR (name + stars) ───────────────────────────────────── */
+.ugc-meta {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #ffffff;
+}
+.ugc-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+.stars {
+  font-size: 10px;
+  color: var(--text);
+  letter-spacing: .04em;
+}
+
+/* ── QUOTE CARD ────────────────────────────────────────────────── */
+.ugc-quote-card {
+  flex: 0 0 160px;
+  width: 160px;
+  /* Match video height approximately */
+  min-height: calc(150px * 16 / 9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+.ugc-qt {
+  font-family: var(--font-d);
+  font-size: .95rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* ── BADGE ─────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: #f6f5f3;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: .22em .7em;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+/* Desktop: slightly bigger cards */
+@media (min-width: 769px) {
+  .ugc-card       { flex: 0 0 185px; width: 185px; }
+  .ugc-quote-card { flex: 0 0 195px; width: 195px; min-height: calc(185px * 16/9); }
+}
+
+
+/* ================================================================
+   15. OFFER / BUY
+   ================================================================ */
+
+/* ================================================================
+   15. BUY — Single product block
+   ================================================================ */
+.buy-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.buy-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.buy-name {
+  font-family: var(--font-d);
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.buy-desc {
+  font-size: .9rem;
+  color: var(--muted);
+  margin-top: -.75rem;
+}
+.buy-price-row { display: flex; align-items: baseline; gap: .75rem; }
+.buy-price {
+  font-family: var(--font-d);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.buy-inc {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.buy-inc li {
+  font-size: .9rem;
+  color: var(--muted);
+  padding-left: 1.2em;
+  position: relative;
+}
+.buy-inc li::before { content: '—'; position: absolute; left: 0; font-size: .75rem; }
+.buy-reassure {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+
+/* ================================================================
+   16. FAQ ACCORDION
+   ================================================================ */
+.faq-inner { max-width: 740px; }
+.accordion { border-top: 1px solid var(--border); }
+.acc-item  { border-bottom: 1px solid var(--border); }
+
+.acc-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-family: var(--font-b);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--t);
+}
+.acc-btn:hover { color: var(--muted); }
+
+.acc-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  transition: transform var(--t);
+}
+.acc-btn[aria-expanded="true"] .acc-icon { transform: rotate(180deg); }
+
+.acc-body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height .35s ease;
+}
+.acc-body.open { max-height: 280px; }
+.acc-body p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.75;
+  padding-bottom: 1.25rem;
+}
+
+
+/* ================================================================
+   17. FINAL CTA
+   ================================================================ */
+.fcta {
+  text-align: center;
+  padding: 7rem 0;
+}
+.fcta .wrap { max-width: 640px; }
+
+.fcta-hl {
+  font-family: var(--font-d);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  color: #f9f7f4;
+  margin-bottom: 1rem;
+}
+.fcta-body {
+  font-size: 1.05rem;
+  color: rgba(249,247,244,.5);
+  margin-bottom: 2rem;
+}
+/* Final CTA button is inverted on dark background */
+.fcta .btn-inv:hover { background: rgba(249,247,244,.88); }
+
+
+/* ================================================================
+   18. FOOTER
+   ================================================================ */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+}
+.footer .wrap { display: flex; flex-direction: column; gap: 2rem; }
+
+.footer-logo {
+  font-family: var(--font-d);
+  font-size: 1.5rem;
+  font-weight: 500;
+  display: block;
+  margin-bottom: .25rem;
+}
+.footer-tag { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+}
+.footer-links a {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--t);
+}
+.footer-links a:hover { color: var(--text); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.footer-bottom p { font-size: 10px; color: var(--muted); }
+.footer-lang { display: flex; align-items: center; gap: 4px; }
+.footer-lang .lb { font-size: 10px; }
+
+
+/* ================================================================
+   19. RESPONSIVE BREAKPOINTS
+   ================================================================ */
+
+/* ── Tablet (≤1024px) ── */
+@media (max-width: 1024px) {
+  .hero-inner { gap: 2.5rem; }
+
+  .how-grid { grid-template-columns: 1fr; max-width: 560px; }
+  .how-card { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; align-items: start; }
+
+  .demo-inner { grid-template-columns: 1fr; gap: 3.5rem; }
+  .demo-vid .media { max-width: 280px; }
+
+  .res-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+  .ugc-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .offer-cards { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .offer-card.feat { transform: none; order: -1; }
+  .offer-card.feat:hover { transform: none; }
+  .buy-block { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ── Mobile (≤768px) ── */
+@media (max-width: 768px) {
+  /* Tighter section spacing on mobile */
+  .sec { padding: 4rem 0; }
+
+  /* Header: hide desktop nav, show hamburger */
+  .nav { display: none; }
+  .hd-right .btn { display: none; }
+  .hbg { display: flex; }
+  .mob-nav { display: flex; }
+
+  /* Hero: stack — image top, copy below */
+  .hero {
+    min-height: auto;
+    padding: 0 0 6rem; /* extra bottom padding for sticky CTA */
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Image comes first on mobile */
+  .hero-media {
+    order: -1;
+    margin: 0 calc(-1 * var(--pad));  /* bleed full width */
+  }
+  .hero-main-img {
+    border-radius: 0 0 var(--r-xl) var(--r-xl); /* bottom rounded only */
+    aspect-ratio: 3/4;
+  }
+  .hero-float {
+    width: 130px;
+    left: var(--pad);
+    bottom: -1rem;
+  }
+
+  /* Copy below image */
+  .hero-copy {
+    padding-top: 2.5rem;
+  }
+  .hero-hl { font-size: clamp(2.4rem, 10vw, 3rem); }
+  .hero-body { max-width: 100%; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; }
+
+  /* Show sticky CTA bar on mobile */
+  .hero-sticky-cta {
+    display: flex;
+    justify-content: stretch;
+  }
+  .hero-sticky-cta .btn { flex: 1; }
+
+  /* How it works: single column */
+  .how-grid { grid-template-columns: 1fr; }
+  .how-card { grid-template-columns: 1fr; }
+
+  /* Compare: stack */
+  .cmp-grid { grid-template-columns: 1fr; }
+
+  /* Results: stack */
+  .res-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .res-quote { padding: 0; }
+
+  /* UGC: scroll is already mobile-native, nothing to override */
+
+  /* Offer: full width */
+  .buy-block { grid-template-columns: 1fr; gap: 2rem; }
+
+  /* Final CTA: left-aligned on mobile */
+  .fcta { padding: 5rem 0; text-align: left; }
+
+  /* Footer */
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Small mobile (≤400px) ── */
+@media (max-width: 400px) {
+  .hero-hl { font-size: 2.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     HEADER
+================================================================ -->
+<header class="header" id="hdr">
+  <div class="wrap hd-inner">
+
+    <a href="#" class="logo">Birushi</a>
+
+    <nav class="nav">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#results" data-i18n="nav.results">Results</a>
+      <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+
+    <div class="hd-right">
+      <!-- Desktop header CTA → replace YOUR_STRIPE_LINK -->
+      <a href="YOUR_STRIPE_LINK" class="btn btn-dark" data-i18n="nav.buy">Shop now</a>
+
+      <div class="lang">
+        <button class="lb on" data-lang="en" aria-pressed="true">EN</button>
+        <span class="ld">/</span>
+        <button class="lb" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+
+      <button class="hbg" id="hbg" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav drawer -->
+  <nav class="mob-nav" id="mob-nav" aria-hidden="true">
+    <a href="#how" data-i18n="nav.how">How it works</a>
+    <a href="#results" data-i18n="nav.results">Results</a>
+    <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <!-- Mobile nav CTA → replace YOUR_STRIPE_LINK -->
+    <a href="YOUR_STRIPE_LINK" class="btn btn-dark btn-full" data-i18n="nav.buy">Shop now</a>
+  </nav>
+</header>
+
+
+<!-- ================================================================
+     HERO
+     ────────────────────────────────────────────────────────────────
+     IMAGES TO REPLACE:
+       1. Hero main → <img src="YOUR-HERO.jpg" …>       (4:5 portrait)
+       2. Float card → <img src="YOUR-DETAIL.jpg" …>    (4:3 close-up)
+================================================================ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-inner">
+
+    <!-- LEFT: Copy -->
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eye">Hygiene meets ritual</span>
+
+      <h1 class="hero-hl" data-i18n="hero.hl">The brush<br><em>that stays clean.</em></h1>
+
+      <p class="hero-body" data-i18n="hero.body">
+        Birushi removes trapped hair in one press and stores vertically on its wall holder —
+        a cleaner brush, every single day.
+      </p>
+
+      <!-- Single primary CTA → replace YOUR_STRIPE_LINK -->
+      <a href="YOUR_STRIPE_LINK" class="btn btn-dark btn-lg" data-i18n="hero.cta1">Shop now</a>
+    </div>
+
+    <!-- RIGHT: Media -->
+    <div class="hero-media">
+
+      <!-- ── HERO MAIN IMAGE ──────────────────────────────────────
+           Replace src with your main product photo.
+           Ideal: brush on clean surface or in hand, portrait format.
+           Recommended size: 900×1125px minimum.
+      ─────────────────────────────────────────────────────────── -->
+      <div class="media r45 hero-main-img">
+        <img
+          src="assets/images/hero-main.jpg"
+          alt="Birushi premium hairbrush"
+          loading="eager"
+        />
+      </div>
+
+      <!-- ── ZOOM DETAIL — WALL HOLDER ──────────────────────────
+           This card acts as a magnifier callout on the hero image.
+           Replace src with a close-up of the wall holder / suction mount.
+           Recommended size: 400×300px minimum.
+      ─────────────────────────────────────────────────────────── -->
+      <div class="hero-float">
+        <div class="hero-float-zoom">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M6.5 8.5h4M8.5 6.5v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span data-i18n="hero.zoom">Wall holder</span>
+        </div>
+        <div class="media r43 hero-float-img">
+          <img
+            src="assets/images/hero-detail.jpg"
+            alt="Birushi wall holder close-up"
+          />
+        </div>
+      </div>
+
+    </div><!-- /hero-media -->
+  </div>
+</section>
+
+<!-- Mobile sticky CTA bar (hidden on desktop) -->
+<div class="hero-sticky-cta" id="sticky-cta">
+  <!-- → replace YOUR_STRIPE_LINK -->
+  <a href="YOUR_STRIPE_LINK" class="btn btn-dark btn-lg" data-i18n="hero.cta1">Shop now</a>
+</div>
+
+
+<!-- ================================================================
+     BENEFIT STRIP
+================================================================ -->
+<div class="strip" role="marquee" aria-label="Key benefits">
+  <div class="strip-track">
+    <span class="strip-item" data-i18n="s1">Removes trapped hair fast</span><span class="strip-dot">·</span>
+    <span class="strip-item" data-i18n="s2">Wall holder included</span><span class="strip-dot">·</span>
+    <span class="strip-item" data-i18n="s3">Cleaner daily routine</span><span class="strip-dot">·</span>
+    <span class="strip-item" data-i18n="s4">Curly-hair friendly</span><span class="strip-dot">·</span>
+    <span class="strip-item" data-i18n="s5">Less buildup</span><span class="strip-dot">·</span>
+    <span class="strip-item" data-i18n="s6">Designed for everyday use</span><span class="strip-dot">·</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="strip-item" aria-hidden="true" data-i18n="s1">Removes trapped hair fast</span><span class="strip-dot" aria-hidden="true">·</span>
+    <span class="strip-item" aria-hidden="true" data-i18n="s2">Wall holder included</span><span class="strip-dot" aria-hidden="true">·</span>
+    <span class="strip-item" aria-hidden="true" data-i18n="s3">Cleaner daily routine</span><span class="strip-dot" aria-hidden="true">·</span>
+    <span class="strip-item" aria-hidden="true" data-i18n="s4">Curly-hair friendly</span><span class="strip-dot" aria-hidden="true">·</span>
+    <span class="strip-item" aria-hidden="true" data-i18n="s5">Less buildup</span><span class="strip-dot" aria-hidden="true">·</span>
+    <span class="strip-item" aria-hidden="true" data-i18n="s6">Designed for everyday use</span><span class="strip-dot" aria-hidden="true">·</span>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     UGC / SOCIAL PROOF
+     Position: immediately after hero strip — social proof first, always.
+     ────────────────────────────────────────────────────────────────
+     VIDEOS TO REPLACE (9:16 vertical):
+       ugc-01.mp4 / ugc-02.mp4 / ugc-03.mp4 / ugc-04.mp4
+================================================================ -->
+<section class="sec ugc-sec" id="reviews" style="background-color:#ffffff;padding-bottom:4rem">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:2rem">
+      <span class="eyebrow" data-i18n="ugc.eye">Real people. Real results.</span>
+      <h2 class="sec-title" data-i18n="ugc.ttl">They made it their ritual.</h2>
+    </div>
+  </div>
+
+  <!-- ── HORIZONTAL SCROLL RAIL ──────────────────────────────────
+       Cards are fixed-width, flex row, overflow-x scroll.
+       The negative margin lets cards bleed to screen edge.
+  ─────────────────────────────────────────────────────────────── -->
+  <div class="ugc-rail">
+
+    <!-- Card 1 — REPLACE src -->
+    <div class="ugc-card">
+      <div class="ugc-video-wrap">
+        <video src="assets/videos/ugc-01.mp4" muted loop playsinline preload="none"></video>
+        <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5l6 3.5-6 3.5V8.5z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="ugc-meta">
+        <span class="stars">★★★★★</span>
+        <p class="ugc-name">Camille</p>
+        <span class="badge" data-i18n="ugc.bc">Curly hair</span>
+      </div>
+    </div>
+
+    <!-- Card 2 — REPLACE src -->
+    <div class="ugc-card">
+      <div class="ugc-video-wrap">
+        <video src="assets/videos/ugc-02.mp4" muted loop playsinline preload="none"></video>
+        <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5l6 3.5-6 3.5V8.5z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="ugc-meta">
+        <span class="stars">★★★★★</span>
+        <p class="ugc-name">Aïcha</p>
+        <span class="badge" data-i18n="ugc.bk">Easy to clean</span>
+      </div>
+    </div>
+
+    <!-- Quote card -->
+    <div class="ugc-card ugc-quote-card">
+      <span class="stars">★★★★★</span>
+      <p class="ugc-qt" data-i18n="ugc.q1">"Finally a brush I'm not embarrassed to leave out. The wall holder changed everything."</p>
+      <p class="ugc-name">Sarah M.</p>
+      <span class="badge" data-i18n="ugc.br">Daily routine</span>
+    </div>
+
+    <!-- Card 3 — REPLACE src -->
+    <div class="ugc-card">
+      <div class="ugc-video-wrap">
+        <video src="assets/videos/ugc-03.mp4" muted loop playsinline preload="none"></video>
+        <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5l6 3.5-6 3.5V8.5z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="ugc-meta">
+        <span class="stars">★★★★★</span>
+        <p class="ugc-name">Yasmine</p>
+        <span class="badge" data-i18n="ugc.br">Daily routine</span>
+      </div>
+    </div>
+
+    <!-- Card 4 — REPLACE src -->
+    <div class="ugc-card">
+      <div class="ugc-video-wrap">
+        <video src="assets/videos/ugc-04.mp4" muted loop playsinline preload="none"></video>
+        <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5l6 3.5-6 3.5V8.5z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="ugc-meta">
+        <span class="stars">★★★★★</span>
+        <p class="ugc-name">Inès</p>
+        <span class="badge" data-i18n="ugc.bc">Curly hair</span>
+      </div>
+    </div>
+
+    <!-- Quote card 2 -->
+    <div class="ugc-card ugc-quote-card">
+      <span class="stars">★★★★★</span>
+      <p class="ugc-qt" data-i18n="ugc.q2">"The back button is genius. My brush is cleaner now than the day I bought it."</p>
+      <p class="ugc-name">Priya R.</p>
+      <span class="badge" data-i18n="ugc.bc">Curly hair</span>
+    </div>
+
+  </div><!-- /ugc-rail -->
+</section>
+
+
+<!-- ================================================================
+     HOW IT WORKS
+     ────────────────────────────────────────────────────────────────
+     IMAGES TO REPLACE (all 4:5 portrait):
+       how-01.jpg → brushing in use
+       how-02.jpg → pressing the back button
+       how-03.jpg → brush on wall holder
+================================================================ -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="how.eye">The system</span>
+      <h2 class="sec-title" data-i18n="how.ttl">How it works</h2>
+      <p class="sec-sub" data-i18n="how.sub">Three steps. A permanently cleaner routine.</p>
+    </div>
+    <div class="how-grid">
+
+      <div class="how-card">
+        <div class="media r45">
+          <img src="assets/images/how-01.jpg" alt="Brushing with Birushi" loading="lazy"/>
+        </div>
+        <div>
+          <span class="how-num">01</span>
+          <h3 class="how-ttl" data-i18n="how.s1t">Brush</h3>
+          <p class="how-body" data-i18n="how.s1b">Glides through all hair types without snagging — straight, wavy, curly, textured.</p>
+        </div>
+      </div>
+
+      <div class="how-card">
+        <div class="media r45">
+          <img src="assets/images/how-02.jpg" alt="Pressing the back button" loading="lazy"/>
+        </div>
+        <div>
+          <span class="how-num">02</span>
+          <h3 class="how-ttl" data-i18n="how.s2t">Press &amp; release</h3>
+          <p class="how-body" data-i18n="how.s2b">One press on the back button lifts the bristle plate. Trapped hair slides off in seconds — no picking, no scissors.</p>
+        </div>
+      </div>
+
+      <div class="how-card">
+        <div class="media r45">
+          <img src="assets/images/how-03.jpg" alt="Birushi on wall holder" loading="lazy"/>
+        </div>
+        <div>
+          <span class="how-num">03</span>
+          <h3 class="how-ttl" data-i18n="how.s3t">Store vertically</h3>
+          <p class="how-body" data-i18n="how.s3b">Clip it on the included wall holder. Off the counter, off wet surfaces, always presentable.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     PRODUCT DEMO
+     ────────────────────────────────────────────────────────────────
+     MEDIA TO REPLACE:
+       demo-main.mp4     → main vertical demo video (9:16)
+       hero-detail.jpg   → back button close-up (4:5)
+       how-03.jpg        → wall holder in bathroom (4:5)
+================================================================ -->
+<section class="sec sec--alt" id="demo">
+  <div class="wrap">
+    <div class="demo-inner">
+
+      <!-- Main video -->
+      <div class="demo-vid">
+        <div class="media r916">
+          <video
+            src="assets/videos/demo-main.mp4"
+            autoplay muted loop playsinline preload="none"
+            aria-label="Birushi product demo"
+          ></video>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <div class="demo-copy">
+        <span class="eyebrow" data-i18n="demo.eye">In practice</span>
+        <h2 class="sec-title" data-i18n="demo.ttl">See it for yourself.</h2>
+        <p class="demo-body" data-i18n="demo.body">The back button does what your fingers shouldn't have to. One press, the bristle plate lifts, trapped hair disappears. Then hang it. Clean. Done.</p>
+        <ul class="demo-feats">
+          <li data-i18n="demo.f1">Back button removes trapped hair instantly</li>
+          <li data-i18n="demo.f2">Wall holder keeps the brush off wet surfaces</li>
+          <li data-i18n="demo.f3">Works on wet and dry hair</li>
+          <li data-i18n="demo.f4">All hair types — curly, wavy, straight</li>
+        </ul>
+        <!-- Demo CTA → replace YOUR_STRIPE_LINK -->
+        <a href="YOUR_STRIPE_LINK" class="btn btn-dark" data-i18n="demo.cta">Shop Birushi</a>
+
+        <div class="demo-imgs">
+          <div class="media r45">
+            <img src="assets/images/hero-detail.jpg" alt="Back button close-up" loading="lazy"/>
+          </div>
+          <div class="media r45">
+            <img src="assets/images/how-03.jpg" alt="Wall holder in bathroom" loading="lazy"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     COMPARE — PROBLEM vs SOLUTION
+     ────────────────────────────────────────────────────────────────
+     IMAGES TO REPLACE:
+       problem-before.jpg → dirty ordinary brush (4:5)
+       problem-after.jpg  → Birushi clean on holder (4:5)
+================================================================ -->
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="cmp.eye">The difference</span>
+      <h2 class="sec-title" data-i18n="cmp.ttl">Not all brushes are equal.</h2>
+    </div>
+    <div class="cmp-grid">
+
+      <div class="cmp-card">
+        <div class="cmp-lbl" data-i18n="cmp.bl">Ordinary brush</div>
+        <div class="media r45">
+          <img src="assets/images/problem-before.jpg" alt="Ordinary brush with trapped hair" loading="lazy"/>
+        </div>
+        <ul class="cmp-list cmp-neg">
+          <li data-i18n="cmp.b1">Hair gets hopelessly trapped</li>
+          <li data-i18n="cmp.b2">Residue and dust build up fast</li>
+          <li data-i18n="cmp.b3">Left on wet, dirty surfaces</li>
+          <li data-i18n="cmp.b4">Unpleasant to look at</li>
+          <li data-i18n="cmp.b5">A messy, invisible problem</li>
+        </ul>
+      </div>
+
+      <div class="cmp-card after">
+        <div class="cmp-lbl" data-i18n="cmp.al">Birushi</div>
+        <div class="media r45">
+          <img src="assets/images/problem-after.jpg" alt="Birushi clean on wall holder" loading="lazy"/>
+        </div>
+        <ul class="cmp-list cmp-pos">
+          <li data-i18n="cmp.a1">Trapped hair removed in one press</li>
+          <li data-i18n="cmp.a2">Cleaner bristles, less residue</li>
+          <li data-i18n="cmp.a3">Stored vertically, off all surfaces</li>
+          <li data-i18n="cmp.a4">Always presentable in the bathroom</li>
+          <li data-i18n="cmp.a5">A ritual you can be proud of</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     RESULTS — BEFORE / AFTER
+     ────────────────────────────────────────────────────────────────
+     IMAGES TO REPLACE:
+       result-before-01.jpg → brush before cleaning (4:5)
+       result-after-01.jpg  → brush after / Birushi (4:5)
+================================================================ -->
+<section class="sec sec--alt" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="res.eye">The proof</span>
+      <h2 class="sec-title" data-i18n="res.ttl">Before. After. Night and day.</h2>
+      <p class="sec-sub" data-i18n="res.sub">A cleaner brush means a cleaner routine.</p>
+    </div>
+    <div class="res-grid">
+
+      <div class="res-pair">
+        <div class="res-img">
+          <div class="media r45">
+            <img src="assets/images/result-before-01.jpg" alt="Before Birushi" loading="lazy"/>
+          </div>
+          <span class="res-tag" data-i18n="res.before">Before</span>
+        </div>
+        <div class="res-img">
+          <div class="media r45">
+            <img src="assets/images/result-after-01.jpg" alt="After Birushi" loading="lazy"/>
+          </div>
+          <span class="res-tag after" data-i18n="res.after">After</span>
+        </div>
+      </div>
+
+      <div class="res-quote">
+        <blockquote data-i18n="res.qt">"I didn't realise how filthy my old brush was until I switched. The Birushi stays clean without thinking about it."</blockquote>
+        <cite data-i18n="res.ct">— Inès, curly hair, Paris</cite>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- UGC moved above — see position after benefit strip -->
+    </div>
+
+  </div><!-- /ugc-scroll -->
+</section>
+
+
+<!-- ================================================================
+     BUY
+     ────────────────────────────────────────────────────────────────
+     IMAGE TO REPLACE:
+       offer-product.jpg → flat-lay studio shot of brush + holder (4:3)
+
+     STRIPE LINK TO REPLACE:
+       YOUR_STRIPE_LINK
+
+     PRICE TO REPLACE:
+       €XX → your real price
+================================================================ -->
+<section class="sec sec--alt" id="buy">
+  <div class="wrap">
+
+    <div class="buy-block">
+
+      <!-- Product image left -->
+      <!-- REPLACE: assets/images/offer-product.jpg (4:3 flat-lay) -->
+      <div class="buy-img">
+        <div class="media r43" style="border-radius:var(--r-xl)">
+          <img src="assets/images/offer-product.jpg" alt="Birushi brush and wall holder"/>
+        </div>
+      </div>
+
+      <!-- Purchase panel right -->
+      <div class="buy-panel">
+        <span class="eyebrow" data-i18n="buy.eye">Limited stock</span>
+        <h2 class="buy-name" data-i18n="buy.name">Birushi</h2>
+        <p class="buy-desc" data-i18n="buy.desc">1 brush + 1 wall holder</p>
+
+        <div class="buy-price-row">
+          <!-- REPLACE: €XX with your real price -->
+          <span class="buy-price" data-i18n="buy.price">€XX</span>
+        </div>
+
+        <ul class="buy-inc">
+          <li data-i18n="buy.i1">1 × Birushi hairbrush</li>
+          <li data-i18n="buy.i2">1 × wall holder (adhesive mount)</li>
+          <li data-i18n="buy.i3">Free shipping</li>
+        </ul>
+
+        <!-- REPLACE: YOUR_STRIPE_LINK -->
+        <a href="YOUR_STRIPE_LINK" class="btn btn-dark btn-full btn-lg" data-i18n="buy.cta">Buy now</a>
+
+        <div class="buy-reassure">
+          <span data-i18n="buy.r1">Secure payment</span>
+          <span>·</span>
+          <span data-i18n="buy.r2">30-day returns</span>
+          <span>·</span>
+          <span data-i18n="buy.r3">Ships in 48h</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FAQ
+================================================================ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-inner">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="faq.eye">Questions</span>
+      <h2 class="sec-title" data-i18n="faq.ttl">Everything you need to know.</h2>
+    </div>
+    <div class="accordion">
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q1">Is the wall holder included?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a1">Yes. Every Birushi set includes the hairbrush and its matching wall holder. No separate purchase needed.</p></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q2">Is it suitable for curly hair?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a2">Absolutely. Birushi was developed with curly, wavy, and textured hair in mind — where trapped hair and residue buildup are most frustrating. It works equally well on straight hair.</p></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q3">Can it be used on wet or dry hair?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a3">Yes — Birushi is designed for both. Use it to detangle after washing, or to smooth and style on dry hair.</p></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q4">How does the hair removal system work?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a4">Press the button on the back of the brush. The bristle plate lifts slightly, releasing trapped hair in one motion. No picking or scissors required.</p></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q5">How do I install the wall holder?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a5">The wall holder attaches with a strong adhesive strip — no drilling required. Works on tile, glass, and painted walls.</p></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q6">Do you ship internationally?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a6">Yes. We currently ship to France and across Europe. More destinations coming soon.</p></div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false">
+          <span data-i18n="faq.q7">How long does delivery take?</span>
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body"><p data-i18n="faq.a7">Orders ship within 2 business days. Delivery takes 3–5 days in France, 5–10 days across Europe.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FINAL CTA
+================================================================ -->
+<section class="sec sec--dark fcta" id="cta">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="fcta.eye">Limited stock</span>
+    <h2 class="fcta-hl" data-i18n="fcta.ttl">Your routine deserves better.</h2>
+    <p class="fcta-body" data-i18n="fcta.body">Start with a cleaner brush. It changes more than you expect.</p>
+    <!-- Final CTA → replace YOUR_STRIPE_LINK -->
+    <a href="YOUR_STRIPE_LINK" class="btn btn-inv btn-lg" data-i18n="fcta.cta">Shop Birushi now</a>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+     ────────────────────────────────────────────────────────────────
+     LINKS TO REPLACE: replace href="#" with real legal page URLs
+================================================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <span class="footer-logo">Birushi</span>
+      <p class="footer-tag" data-i18n="ft.tag">A cleaner hair ritual.</p>
+    </div>
+    <nav class="footer-links">
+      <a href="#" data-i18n="ft.prv">Privacy policy</a>
+      <a href="#" data-i18n="ft.trm">Terms &amp; conditions</a>
+      <a href="#" data-i18n="ft.cnt">Contact</a>
+      <a href="#" data-i18n="ft.ret">Returns</a>
+    </nav>
+    <div class="footer-bottom">
+      <p data-i18n="ft.cpy">© 2025 Birushi. All rights reserved.</p>
+      <div class="footer-lang">
+        <button class="lb" data-lang="en">EN</button>
+        <span class="ld">/</span>
+        <button class="lb" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* ================================================================
+   TRANSLATIONS — FR / EN
+   ----------------------------------------------------------------
+   To add a new translatable string:
+   1. Add a [data-i18n="your.key"] attribute to the HTML element
+   2. Add "your.key": "English text" in the EN block below
+   3. Add "your.key": "French text" in the FR block below
+   ================================================================ */
+const T = {
+  en: {
+    'nav.how':'How it works','nav.results':'Results','nav.reviews':'Reviews','nav.faq':'FAQ','nav.buy':'Shop now',
+    'hero.eye':'Hygiene meets ritual',
+    'hero.hl':'The brush that stays clean.',
+    'hero.body':'Birushi removes trapped hair in one press, reduces residue buildup, and stores vertically on its wall holder — so your routine stays as clean as your hair.',
+    'hero.cta1':'Shop now','hero.cta2':'See how it works',
+    'hero.proof':'Loved by 2,000+ customers',
+    'hero.b1':'Wall holder included','hero.b2':'Easy hair removal','hero.b3':'All hair types','hero.b4':'Free shipping',
+    'hero.fc':'Back button — removes trapped hair in seconds',
+    's1':'Removes trapped hair fast','s2':'Wall holder included','s3':'Cleaner daily routine','s4':'Curly-hair friendly','s5':'Less buildup','s6':'Designed for everyday use',
+    'how.eye':'The system','how.ttl':'How it works','how.sub':'Three steps. A permanently cleaner routine.',
+    'how.s1t':'Brush','how.s1b':'Glides through all hair types without snagging — straight, wavy, curly, textured.',
+    'how.s2t':'Press & release','how.s2b':'One press on the back button lifts the bristle plate. Trapped hair slides off in seconds — no picking, no scissors.',
+    'how.s3t':'Store vertically','how.s3b':'Clip it on the included wall holder. Off the counter, off wet surfaces, always presentable.',
+    'demo.eye':'In practice','demo.ttl':'See it for yourself.',
+    'demo.body':'The back button does what your fingers shouldn\'t have to. One press, the bristle plate lifts, trapped hair disappears. Then hang it. Clean. Done.',
+    'demo.f1':'Back button removes trapped hair instantly','demo.f2':'Wall holder keeps the brush off wet surfaces','demo.f3':'Works on wet and dry hair','demo.f4':'All hair types — curly, wavy, straight',
+    'demo.cta':'Shop Birushi',
+    'cmp.eye':'The difference','cmp.ttl':'Not all brushes are equal.','cmp.bl':'Ordinary brush',
+    'cmp.b1':'Hair gets hopelessly trapped','cmp.b2':'Residue and dust build up fast','cmp.b3':'Left on wet, dirty surfaces','cmp.b4':'Unpleasant to look at','cmp.b5':'A messy, invisible problem',
+    'cmp.al':'Birushi',
+    'cmp.a1':'Trapped hair removed in one press','cmp.a2':'Cleaner bristles, less residue','cmp.a3':'Stored vertically, off all surfaces','cmp.a4':'Always presentable in the bathroom','cmp.a5':'A ritual you can be proud of',
+    'res.eye':'The proof','res.ttl':'Before. After. Night and day.','res.sub':'A cleaner brush means a cleaner routine.','res.before':'Before','res.after':'After',
+    'res.qt':'"I didn\'t realise how filthy my old brush was until I switched. The Birushi stays clean without thinking about it."','res.ct':'— Inès, curly hair, Paris',
+    'ugc.eye':'Real people. Real results.','ugc.ttl':'They made it their ritual.',
+    'ugc.q1':'"Finally a brush I\'m not embarrassed to leave out. The wall holder changed everything."',
+    'ugc.q2':'"The back button is genuinely genius. My brush is cleaner now than the day I bought it."',
+    'ugc.bc':'Curly hair','ugc.br':'Daily routine','ugc.bk':'Easy to clean','ugc.bw':'Wavy hair',
+    'buy.eye':'Limited stock','buy.name':'Birushi','buy.desc':'1 brush + 1 wall holder','buy.price':'€XX','buy.cta':'Buy now','buy.i1':'1 × Birushi hairbrush','buy.i2':'1 × wall holder (adhesive mount)','buy.i3':'Free shipping','buy.r1':'Secure payment','buy.r2':'30-day returns','buy.r3':'Ships in 48h',
+    'hero.zoom':'Wall holder',
+    'faq.eye':'Questions','faq.ttl':'Everything you need to know.',
+    'faq.q1':'Is the wall holder included?','faq.a1':'Yes. Every Birushi set includes the hairbrush and its matching wall holder. No separate purchase needed.',
+    'faq.q2':'Is it suitable for curly hair?','faq.a2':'Absolutely. Birushi was developed with curly, wavy, and textured hair in mind — where trapped hair and residue buildup are most frustrating. It works equally well on straight hair.',
+    'faq.q3':'Can it be used on wet or dry hair?','faq.a3':'Yes — Birushi is designed for both. Use it to detangle after washing, or to smooth and style on dry hair.',
+    'faq.q4':'How does the hair removal system work?','faq.a4':'Press the button on the back of the brush. The bristle plate lifts slightly, releasing trapped hair in one motion. No picking or scissors required.',
+    'faq.q5':'How do I install the wall holder?','faq.a5':'The wall holder attaches with a strong adhesive strip — no drilling required. Works on tile, glass, and painted walls.',
+    'faq.q6':'Do you ship internationally?','faq.a6':'Yes. We currently ship to France and across Europe. More destinations coming soon.',
+    'faq.q7':'How long does delivery take?','faq.a7':'Orders ship within 2 business days. Delivery takes 3–5 days in France, 5–10 days across Europe.',
+    'fcta.eye':'Limited stock','fcta.ttl':'Your routine deserves better.','fcta.body':'Start with a cleaner brush. It changes more than you expect.','fcta.cta':'Shop Birushi now',
+    'ft.tag':'A cleaner hair ritual.','ft.prv':'Privacy policy','ft.trm':'Terms & conditions','ft.cnt':'Contact','ft.ret':'Returns','ft.cpy':'© 2025 Birushi. All rights reserved.'
+  },
+
+  fr: {
+    'nav.how':'Comment ça marche','nav.results':'Résultats','nav.reviews':'Avis','nav.faq':'FAQ','nav.buy':'Acheter',
+    'hero.eye':'Hygiène et rituel',
+    'hero.hl':'La brosse qui reste propre.',
+    'hero.body':'Birushi facilite le retrait des cheveux coincés, réduit l\'accumulation de résidus, et se range verticalement sur son support mural — pour une routine aussi propre que vos cheveux.',
+    'hero.cta1':'Acheter maintenant','hero.cta2':'Voir comment ça marche',
+    'hero.proof':'Aimée par plus de 2 000 clients',
+    'hero.b1':'Support mural inclus','hero.b2':'Retrait facile des cheveux','hero.b3':'Tous types de cheveux','hero.b4':'Livraison gratuite',
+    'hero.fc':'Bouton arrière — retire les cheveux en quelques secondes',
+    's1':'Retire les cheveux coincés rapidement','s2':'Support mural inclus','s3':'Routine quotidienne plus propre','s4':'Idéale pour les boucles','s5':'Moins de résidus','s6':'Conçue pour un usage quotidien',
+    'how.eye':'Le système','how.ttl':'Comment ça marche','how.sub':'Trois étapes. Une routine durablement plus propre.',
+    'how.s1t':'Brosser','how.s1b':'Glisse sur tous les types de cheveux sans accrocher — raides, ondulés, bouclés, frisés.',
+    'how.s2t':'Appuyer & libérer','how.s2b':'Une pression sur le bouton arrière soulève la plaque de poils. Les cheveux se détachent en quelques secondes — sans pincer, sans ciseaux.',
+    'how.s3t':'Ranger verticalement','how.s3b':'Accrochez-la sur le support mural inclus. Hors du comptoir, hors des surfaces humides, toujours présentable.',
+    'demo.eye':'En pratique','demo.ttl':'Voyez par vous-même.',
+    'demo.body':'Le bouton arrière fait ce que vos doigts ne devraient pas faire. Une pression, la plaque se soulève, les cheveux disparaissent. Puis accrochez-la. Propre. Terminé.',
+    'demo.f1':'Le bouton arrière retire les cheveux coincés instantanément','demo.f2':'Le support garde la brosse hors des surfaces humides','demo.f3':'Fonctionne sur cheveux mouillés et secs','demo.f4':'Tous types — bouclés, ondulés, raides',
+    'demo.cta':'Acheter Birushi',
+    'cmp.eye':'La différence','cmp.ttl':'Toutes les brosses ne se valent pas.','cmp.bl':'Brosse ordinaire',
+    'cmp.b1':'Les cheveux se coincent irrémédiablement','cmp.b2':'Résidus et poussière s\'accumulent vite','cmp.b3':'Laissée sur des surfaces mouillées et sales','cmp.b4':'Désagréable à regarder','cmp.b5':'Un problème invisible mais constant',
+    'cmp.al':'Birushi',
+    'cmp.a1':'Cheveux coincés retirés en une pression','cmp.a2':'Poils plus propres, moins de résidus','cmp.a3':'Rangée verticalement, hors de toute surface','cmp.a4':'Toujours présentable dans la salle de bain','cmp.a5':'Un rituel dont vous pouvez être fier·e',
+    'res.eye':'La preuve','res.ttl':'Avant. Après. Le jour et la nuit.','res.sub':'Une brosse plus propre, c\'est une routine plus propre.','res.before':'Avant','res.after':'Après',
+    'res.qt':'"Je n\'avais pas réalisé à quel point mon ancienne brosse était sale. La Birushi reste propre sans même y penser."','res.ct':'— Inès, cheveux bouclés, Paris',
+    'ugc.eye':'De vraies personnes. De vrais résultats.','ugc.ttl':'Elles en ont fait leur rituel.',
+    'ugc.q1':'"Enfin une brosse que je n\'ai plus honte de laisser visible. Le support mural a tout changé."',
+    'ugc.q2':'"Le bouton arrière, c\'est du génie. Ma brosse est plus propre aujourd\'hui qu\'au premier jour."',
+    'ugc.bc':'Cheveux bouclés','ugc.br':'Routine quotidienne','ugc.bk':'Facile à nettoyer','ugc.bw':'Cheveux ondulés',
+    'buy.eye':'Stock limité','buy.ttl':'Choisissez votre set.','buy.sub':'Chaque set comprend la brosse et son support mural.','buy.feat':'Meilleur rapport qualité/prix',
+    'buy.s.ttl':'Solo','buy.s.sub':'1 brosse + 1 support mural','buy.s.price':'€XX',
+    'buy.d.ttl':'Duo','buy.d.sub':'2 brosses + 2 supports muraux','buy.d.price':'€XX','buy.d.cmp':'€XX',
+    'buy.t.ttl':'Trio','buy.t.sub':'3 brosses + 3 supports muraux','buy.t.price':'€XX',
+    'buy.cta':'Acheter maintenant',
+    'buy.i1':'1 × brosse Birushi','buy.i2':'1 × support mural','buy.i3':'2 × brosses Birushi','buy.i4':'2 × supports muraux','buy.i5':'3 × brosses Birushi','buy.i6':'3 × supports muraux','buy.i7':'Idéal comme cadeau',
+    'buy.r1':'Livraison gratuite','buy.r2':'Paiement sécurisé','buy.r3':'Retours sous 30 jours',
+    'faq.eye':'Questions','faq.ttl':'Tout ce que vous avez besoin de savoir.',
+    'faq.q1':'Le support mural est-il inclus ?','faq.a1':'Oui. Chaque set Birushi comprend la brosse et son support mural assorti. Aucun achat supplémentaire.',
+    'faq.q2':'Est-elle adaptée aux cheveux bouclés ?','faq.a2':'Absolument. Birushi a été développée en pensant aux cheveux bouclés, ondulés et frisés. Elle fonctionne aussi très bien sur cheveux raides.',
+    'faq.q3':'Peut-on l\'utiliser sur cheveux mouillés ou secs ?','faq.a3':'Oui — Birushi est conçue pour les deux. Démêlez après le lavage, ou lissez sur cheveux secs.',
+    'faq.q4':'Comment fonctionne le système de retrait des cheveux ?','faq.a4':'Appuyez sur le bouton au dos de la brosse. La plaque de poils se soulève légèrement, libérant les cheveux en un geste. Aucune pince ni ciseaux.',
+    'faq.q5':'Comment installer le support mural ?','faq.a5':'Le support s\'installe avec une languette adhésive forte — sans perçage. Fonctionne sur carrelage, verre et murs peints.',
+    'faq.q6':'Livrez-vous à l\'international ?','faq.a6':'Oui. Nous livrons en France et dans toute l\'Europe. D\'autres destinations bientôt disponibles.',
+    'faq.q7':'Quel est le délai de livraison ?','faq.a7':'Les commandes sont expédiées sous 2 jours ouvrés. 3–5 jours en France, 5–10 jours pour le reste de l\'Europe.',
+    'fcta.eye':'Stock limité','fcta.ttl':'Votre routine mérite mieux.','fcta.body':'Commencez par une brosse plus propre. Vous verrez la différence au-delà de ce que vous imaginez.','fcta.cta':'Acheter Birushi maintenant',
+    'ft.tag':'Un rituel capillaire plus propre.','ft.prv':'Politique de confidentialité','ft.trm':'Conditions générales','ft.cnt':'Contact','ft.ret':'Retours','ft.cpy':'© 2025 Birushi. Tous droits réservés.'
+  }
+};
+
+/* Apply a language to all [data-i18n] elements */
+function setLang(lang) {
+  const t = T[lang];
+  if (!t) return;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k] !== undefined) el.textContent = t[k];
+  });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lb').forEach(b => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  });
+  try { localStorage.setItem('b_lang', lang); } catch(_) {}
+}
+
+/* Header scroll shadow */
+const hdr = document.getElementById('hdr');
+window.addEventListener('scroll', () => {
+  hdr.classList.toggle('scrolled', scrollY > 6);
+}, { passive: true });
+
+/* Mobile hamburger */
+const hbg = document.getElementById('hbg');
+const mob = document.getElementById('mob-nav');
+hbg.addEventListener('click', () => {
+  const o = mob.classList.toggle('open');
+  hbg.classList.toggle('open', o);
+  hbg.setAttribute('aria-expanded', o);
+  mob.setAttribute('aria-hidden', !o);
+});
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mob.classList.remove('open');
+  hbg.classList.remove('open');
+  hbg.setAttribute('aria-expanded', false);
+  mob.setAttribute('aria-hidden', true);
+}));
+
+/* Sticky mobile CTA — hide once user scrolls past buy section */
+const stickyCta  = document.getElementById('sticky-cta');
+const buySec     = document.getElementById('buy');
+if (stickyCta && buySec) {
+  window.addEventListener('scroll', () => {
+    const buyTop = buySec.getBoundingClientRect().top;
+    stickyCta.style.display = buyTop < window.innerHeight ? 'none' : '';
+  }, { passive: true });
+}
+
+/* FAQ accordion */
+document.querySelectorAll('.acc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    /* close all */
+    document.querySelectorAll('.acc-btn').forEach(b => {
+      b.setAttribute('aria-expanded', false);
+      b.nextElementSibling.classList.remove('open');
+    });
+    /* open this one if it was closed */
+    if (!open) {
+      btn.setAttribute('aria-expanded', true);
+      btn.nextElementSibling.classList.add('open');
+    }
+  });
+});
+
+/* UGC video click-to-play — works with .ugc-video-wrap */
+document.querySelectorAll('.ugc-video-wrap').forEach(wrap => {
+  const vid = wrap.querySelector('video');
+  const btn = wrap.querySelector('.play-btn');
+  if (!vid || !btn) return;
+  btn.addEventListener('click', () => {
+    vid.play();
+    btn.style.display = 'none';
+  });
+  vid.addEventListener('click', () => {
+    if (vid.paused) { vid.play(); btn.style.display = 'none'; }
+    else            { vid.pause(); btn.style.display = 'flex'; }
+  });
+  vid.addEventListener('ended', () => btn.style.display = 'flex');
+});
+
+/* Language switcher binding */
+document.querySelectorAll('.lb').forEach(b => {
+  b.addEventListener('click', () => setLang(b.dataset.lang));
+});
+
+/* Init — load saved language or default to EN */
+let saved = 'en';
+try { saved = localStorage.getItem('b_lang') || 'en'; } catch(_) {}
+setLang(saved);
+</script>
+</body>
+</html>
